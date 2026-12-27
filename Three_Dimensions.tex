@@ -1,0 +1,322 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\hypersetup{pdftitle={Three dimensions suffice for a binary process with no finite block representation},pdfauthor={Zhouding Liu}}
+\title[Three dimensions and block factors]{Three dimensions suffice for a binary one-dependent process with no finite block representation}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10, 60G07. Secondary 47B65, 60J05, 15B48}
+\keywords{One-dependence, finite block factor, minimal representation dimension,
+positive operator, peripheral spectrum, run probability}
+\begin{document}
+\begin{abstract}
+De Valk asked whether a one-dependent process with an
+$m$-dimensional Hilbert space representation must be an
+$m$-block factor. For every $m\ge3$ we give a fair binary
+process of minimal dimension $m$ which is no finite block
+factor of iid variables. All cylinder probabilities can be
+rational and the conditional probability of either next bit
+can be kept arbitrarily close to one half for every finite
+past. The obstruction in dimension three is a nonperiodic
+oscillation of the probabilities of long runs after removal
+of their geometric rate.
+\end{abstract}
+\maketitle
+
+\section{The dimension question}
+
+A stationary process is one-dependent if the past through
+time $i$ is independent of the future from time $i+2$. A
+$b$-block factor of iid variables has the form
+$X_i=f(Y_i,\ldots,Y_{i+b-1})$ with a common measurable rule
+$f$ and iid inputs $Y_i$. For a binary process we use $[w]$
+for a word probability. A finite-dimensional representation
+in the sense of de Valk \cite{HSR} consists of letter operators
+$A,B$, a vector $v$ and a functional $e$ such that
+\[
+ A+B=ve,\qquad ev=1,\qquad [w]=eM_wv,
+\]
+where $M_w$ is the ordered product using $A$ for zero and
+$B$ for one. We may choose the inner product so that $v$
+is unit and perpendicular to $\ker e$. The minimum such
+dimension is the rank of $([uw])_{u,w}$, with empty words
+included. Indeed the matrix factors through any representation.
+Conversely on its column span, prepending a letter to the
+column index is well-defined since it selects rows. The sum
+of the maps is $ve$ by one-dependence, with $v$ the empty
+column and $e$ evaluation at the empty word.
+
+De Valk \cite[Question 22, p.~22]{V} asked whether dimension
+$m$ implies an $m$-block representation for $m\ge3$. In
+dimensions one and two his results give iid processes and
+two-block factors, respectively. The finite dimension is
+essential to the question. For instance, consider the
+four-symbol example of Burton, Goulet and Meester \cite{BGM}
+in the version of \cite[Theorem 4.1]{V}. The probability of
+a marker of either type, followed by $n$ zeros and a marker
+of type one, is $3^{-n-2}$ for positive square $n$ and
+zero for other positive $n$. This sequence cannot satisfy a
+linear recurrence, since arbitrarily long strings of zeros
+precede nonzero terms. A finite-dimensional representation
+would give such a recurrence by Cayley--Hamilton.
+
+\begin{theorem}\label{thm}
+For every $m\ge3$ and $\eps>0$ there exists a stationary
+one-dependent binary process of minimal dimension $m$ with
+the following properties.
+\begin{enumerate}
+\item All words have positive rational probabilities and
+      $[1]=1/2$.
+\item Given any finite past word, the probability of the
+      next bit being one differs from $1/2$ by less than $\eps$.
+\item The process is no finite block factor of iid variables.
+      It is also no observation of a stationary Markov chain
+      whose joint law at some positive lag has bounded density
+      relative to the product of its marginals.
+\end{enumerate}
+\end{theorem}
+
+The last exclusion covers every finite-state chain and every
+finitely dependent stationary Markov chain. We will test just
+$p_n=[1^n]$, with $p_0=1$.
+
+\section{A periodicity test}
+
+\begin{lemma}\label{lem:period}
+Suppose $X_i=g(Z_i)$ for a stationary Markov chain of law
+$\mu$ at each site, with a bounded joint density as in
+Theorem~\ref{thm} at lag $b$. If $p_n=O(\lambda^n)$ with
+$\lambda>0$, then for some integer $l\ge1$ the sequence
+$\lambda^{-b l j}p_{b l j}$ converges as $j\to\infty$.
+\end{lemma}
+\begin{proof}
+On real $L^2(\mu)$ put
+\[
+          Tf(Z_0)=\E[X_1 f(Z_1)\mid Z_0].
+\]
+The operator is positive, in the sense of preserving nonnegative
+functions. We have $p_n=\langle1,T^n1\rangle$. The kernel of
+$T^b$ is dominated by the lag-$b$ density, since it uses the
+same endpoints with the additional requirement of a run of
+ones. Hence $T^b$ is compact and maps the unit ball to functions
+bounded in absolute value by a common $C$. Its adjoint does
+the same. Positivity gives
+\[
+                    \|T^{n+2b}\|\le C^2p_n.
+\]
+Thus $K=\lambda^{-b}T^b$ is compact, positive and power bounded.
+
+We give the periodicity argument to allow for reducibility.
+By the spectral decomposition of a compact operator on the
+complexification, the finitely many eigenvalues of modulus
+one are semisimple by power boundedness. On the complementary
+invariant subspace the powers tend to zero in norm. Choose
+integers $n_j\to\infty$ for which the $n_j$-th powers of all
+unit eigenvalues tend to one, by simultaneous approximation.
+Then $K^{n_j}$ tends in norm to a positive real projection
+$P$ onto the peripheral space $E$. If $E=0$ the assertion
+follows at once. Otherwise $K|_E$ and its inverse preserve
+the cone of nonnegative functions in $E$, the latter by
+taking the limit of $K^{n_j-1}$ on $E$.
+
+For clarity, this cone has only finitely many extreme rays.
+It spans $E$ by applying $P$ to the positive and negative
+parts of any vector. Its section by $\int f\,\dd\mu=1$ is
+compact, by equivalence of the $L^1$ and $L^2$ norms on
+$E$. If $0\le x\le\sum_i y_i$ for nonnegative elements of
+$E$, split $x$ pointwise into parts between zero and the
+respective $y_i$ and then apply $P$. This gives such a
+decomposition in $E$ itself. Now a linear dependence among
+distinct extreme rays would give an equality of two positive
+sums on disjoint lists of rays. Splitting a summand of the
+first sum under the second list would give a nonzero vector
+on two distinct extreme rays. Thus the extreme rays are
+linearly independent. They span $E$ by the finite-dimensional
+extreme point theorem on the compact section.
+
+Some power $K^l$ therefore fixes the rays individually. Its
+positive multipliers equal one since all peripheral eigenvalues
+have modulus one. It follows that $K^{lj}\to P$, proving the
+claim by pairing with the constant one.
+\end{proof}
+
+Any finite block factor in the theorem is an observation of
+the chain of overlapping input windows. At lag equal to the
+window length the two windows are independent, so the lemma
+applies with density one.
+
+\section{An irrational angle in three dimensions}
+
+We use the pair of positive maps on symmetric matrices from
+\cite{L}, with a choice of parameters that controls all run
+lengths. Take a rational $d$ in $(1/4,1/2)$ and choose $u,v_0>0$
+with $u^2+v_0^2=1$ and $uv_0=d$. Set
+\[
+ S=2^{-1/2}
+       \begin{pmatrix}u&-v_0\\u&v_0\end{pmatrix},
+ \qquad R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+On the three-dimensional real space of symmetric matrices take
+\[
+ B(X)=SXS^\top,\qquad A(X)=RB(X)R^\top,\qquad
+                v=I,\quad e(X)=\tr(B(X)).
+\]
+Since $Y+RYR^\top=(\tr Y)I$ for symmetric $Y$, the representation
+identities hold. Both maps preserve positive definiteness.
+Therefore $eM_wv>0$ for all words. Summing over either end
+gives consistency, and summing over one missing letter splits
+the probability into the product of the two probabilities on
+its sides. The extension theorem gives a stationary one-dependent
+law.
+
+The diagonal of $SS^\top$ is $(1/2,1/2)$ and
+$S^\top S=\operatorname{diag}(u^2,v_0^2)$, so $p_1=1/2$.
+Given any following word, the probability of prepending a one
+is $\tr(S^\top S Y)/\tr Y$ with $Y=B(M_wv)$ positive definite.
+This lies between $u^2$ and $v_0^2$. The same holds with a past
+word by reversibility. Indeed the probabilities of ones at any
+specified sites are products of run probabilities by
+one-dependence, and inclusion-exclusion determines the law
+from these. Taking $d$ close to $1/2$ gives the desired
+conditional estimates.
+
+Write the eigenvalues of $S$ as $\sqrt d\,e^{\pm\ii\theta/2}$.
+The trace gives
+\[
+               \cos\theta=\frac1{4d}-\frac12\in(0,1/2).
+\]
+Thus $\theta/\pi$ is irrational, since otherwise $2\cos\theta$
+would be a rational algebraic integer strictly between zero
+and one. For a real traceless matrix $J$ with $J^2=-I$,
+\[
+        S^j=d^{j/2}\big(\cos(j\theta/2)I+\sin(j\theta/2)J\big),
+\]
+as follows by taking $j=1$ to define $J$ and applying
+Cayley--Hamilton. The two matrices in the sum are orthogonal
+for the Frobenius inner product. Consequently
+\begin{equation}\label{eq:run}
+ p_n=\|S^{n+1}\|_F^2
+   =d^{n+1}\{2+c(1-\cos((n+1)\theta))\},
+            \qquad c=\frac{1/d-2}{1-\cos\theta}>0 ,
+\end{equation}
+where the constant follows by setting $n=0$. This implies
+rationality of every $p_n$, hence of every word probability.
+For $d=1/3$ one obtains explicitly
+\[
+       p_n=3^{-n}\{10/9-(4/9)\cos((n+1)\arccos(1/4))\}.
+\]
+On no subsequence of positive integer multiples of a fixed
+integer does $p_n/d^n$ converge, by density of irrational
+rotations. This contradicts Lemma~\ref{lem:period}. The three
+distinct exponentials in \eqref{eq:run} have nonzero
+coefficients. Thus the three by three Hankel matrix
+$(p_{i+j})_{0\le i,j<3}$ is nonsingular by the Vandermonde
+formula, proving minimality.
+
+\section{All larger dimensions}
+
+We include the argument that prescribes the dimension while
+retaining the oscillation. For a stationary one-dependent
+binary process write
+\[
+           H(z)=1+\sum_{n\ge0}p_n z^{n+1}.
+\]
+If this is rational with reduced numerator and denominator
+of degree at most $m$, the minimal dimension is at most $m$.
+Indeed $(H-1)/z$ has numerator of degree at most $m-1$, so
+the sequence $(p_n)$ satisfies a recurrence of order at most
+$m$ starting at index $m$. This same recurrence holds for
+the run columns $B^jv$ in the word matrix. To see this, each
+row functional $eM_w$ is a linear combination of $eB^i$ by
+expanding $A=ve-B$. The run columns span all columns by the
+same expansion. Conversely any representation of dimension
+$m$ gives $H=1+ze(I-zB)^{-1}v$, with denominator of degree
+at most $m$.
+
+Take $m-3$ extra ordered labels of distinct small rational
+masses $w_j>0$, the main label having mass $q=1-\sum_j w_j$.
+Draw labels independently at each vertex of the line. Across
+different labels record a one on a strict descent and zero
+otherwise. At a tie use the bit at that site of the process
+just constructed for the main label and of an iid fair process
+for each extra label, using independent processes for all
+labels, independent of the vertex choices. The output is
+one-dependent by independence of the labels on the two sides
+of a missing edge and one-dependence within each component.
+It is fair by symmetry of the probabilities of ascent and
+descent. To obtain a run of ones the successive vertex labels
+must be nonincreasing. Each visited label contributes a
+contiguous group of vertices. Counting vertices by powers
+of $z$ therefore gives
+\begin{equation}\label{eq:join}
+          H_{\rm new}(z)=H(qz)\prod_{j=1}^{m-3}
+                               \frac{1+w_jz/2}{1-w_jz/2}.
+\end{equation}
+All word probabilities remain rational by inclusion-exclusion,
+and positive by using only the main label.
+
+By \eqref{eq:run}, $H$ has three simple poles of modulus
+$1/d$. Choose $w_j/2<qd$ and avoid the finitely many values
+of $2q/w_j$ that are zeros of $H$. This can be done by
+taking all masses sufficiently small. No cancellation occurs
+in \eqref{eq:join}. The denominator degree is $m$, and the
+numerator degree is at most $m$, so the dimension is exactly
+$m$. Partial fractions show that the run probabilities divided
+by $(qd)^n$ are a constant plus a nonzero sinusoid of frequency
+$\theta$ and a term tending to zero. Lemma~\ref{lem:period}
+again excludes a block representation.
+
+Finally set $h=1-q$. Given any past ending just before the
+current edge, its left vertex has conditional probability at
+most $4h$ of an extra label. Indeed before observing the
+previous edge that vertex is fresh, so this follows inductively
+if every bit has conditional probability at least $1/4$.
+The right vertex is fresh. Thus with conditional probability
+at least $1-5h$ both labels are the main one. Conditional on
+the relevant labels and past observations, the component bit
+in this case is predicted from a subset of its past, with the
+same bounds as for a full past word by averaging. Choose the
+three-dimensional error below $\min(\eps/2,1/8)$ and $5h$
+below the same quantity. This proves the induction from the
+empty past and completes Theorem~\ref{thm}.
+
+\begin{thebibliography}{9}
+\bibitem{BGM}
+R. M. Burton, M. Goulet and R. Meester (1993).
+\href{https://doi.org/10.1214/aop/1176989014}{On 1-dependent processes
+and $k$-block factors}. \emph{Ann. Probab.} \textbf{21}, 2157--2168.
+\bibitem{HSR}
+V. de Valk (1993).
+\href{https://doi.org/10.1214/aop/1176989130}{Hilbert space representations
+of $m$-dependent processes}. \emph{Ann. Probab.} \textbf{21}, 1550--1570.
+\bibitem{V}
+V. de Valk (1994).
+\href{https://ir.cwi.nl/pub/13206/13206D.pdf}{One-dependent processes:
+two-block-factors and non-two-block-factors}. CWI Tracts, Amsterdam.
+\bibitem{L}
+Z. Liu (2026).
+\href{https://github.com/ffxrqyzby954-create/Gandolfi-Keane-de-Valk-Two-Correlations}{The
+two-correlation conjecture for one-dependent binary processes}.
+Research preprint.
+\end{thebibliography}
+\end{document}
