@@ -4,7 +4,7 @@
 
 [Paper](Three_Dimensions.pdf) · [LaTeX source](Three_Dimensions.tex) · [Exact checks](check_dimensions.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## The question
 
